@@ -11,6 +11,8 @@
 html{scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--offwhite);line-height:1.6;overflow-x:hidden}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0A1628}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}html{scroll-behavior:auto}}
 nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,170,255,0.15)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .nav-logo-text .t1{font-size:1.15rem;font-weight:800;color:#fff}.nav-logo-text .t1 span{color:#00AAFF}
@@ -50,7 +52,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .section-title{font-size:1.1rem;font-weight:700;color:var(--navy)}.section-sub{font-size:0.8rem;color:var(--muted);margin-top:2px}
 .patient-id-badge{background:linear-gradient(135deg,var(--navy),var(--royal));border-radius:14px;padding:1.25rem 1.75rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
 .pid-label{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px}
-.pid-number{font-size:2rem;font-weight:800;color:var(--cyan);letter-spacing:0.06em;font-family:'Playfair Display',serif}
+.pid-number{font-size:1.5rem;font-weight:800;color:var(--cyan);letter-spacing:0.04em;font-family:'Playfair Display',serif}
 .pid-date{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:4px}.pid-icon{font-size:2.5rem;opacity:0.3}
 .fg{margin-bottom:1.25rem}
 .fg label{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.4rem}
@@ -61,10 +63,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .fg .hint{font-size:0.72rem;color:var(--muted);margin-top:0.35rem;line-height:1.5}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .fg input,.fg select{height:48px}
-/* Country code + phone row */
-.phone-row{display:flex;gap:8px;align-items:stretch}
-.phone-row input{flex:1}
-.country-select{padding:0.6rem 0.5rem;border:1.5px solid #E2EAF0;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;outline:none;background:var(--offwhite);color:var(--text);flex-shrink:0;height:48px;width:auto}
+.fg textarea{height:auto}
+.phone-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:stretch}
+.phone-row input{width:100%;min-width:0}
+.country-select{padding:0.6rem 0.4rem;border:1.5px solid #E2EAF0;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;outline:none;background:var(--offwhite);color:var(--text);height:48px;width:100%}
 .country-select:focus{border-color:var(--cyan);background:white}
 .pain-scale{margin-bottom:1.25rem}
 .pain-scale label{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.75rem}
@@ -87,7 +89,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .upload-badge{display:inline-block;margin-top:0.75rem;font-size:0.72rem;font-weight:600;padding:0.3rem 0.85rem;border-radius:20px;background:rgba(26,63,191,0.1);color:var(--royal);border:1px solid rgba(26,63,191,0.2)}
 #file-list{margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem}
 .file-item{display:flex;align-items:center;gap:0.75rem;background:white;border:1px solid var(--border);border-radius:8px;padding:0.6rem 1rem;font-size:0.82rem}
-.file-item-name{flex:1;color:var(--navy);font-weight:500}.file-item-size{color:var(--muted);font-size:0.75rem}
+.file-item-name{flex:1;color:var(--navy);font-weight:500;word-break:break-all}.file-item-size{color:var(--muted);font-size:0.75rem;white-space:nowrap}
 .file-item-remove{background:none;border:none;cursor:pointer;color:#EF4444;font-size:1rem;padding:2px 6px;border-radius:4px}
 .file-item-remove:hover{background:#FEF2F2}
 .consent-doc{background:var(--offwhite);border-radius:14px;border:1.5px solid var(--border);padding:0;overflow:hidden;font-size:0.88rem;line-height:1.85;color:#2A3A4A}
@@ -107,31 +109,42 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .info-box{background:rgba(0,170,255,0.06);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:0.85rem 1rem;margin:0.75rem 0;font-size:0.82rem;color:#0A2A4A;line-height:1.7}
 .sig-area{border:2px solid #E2EAF0;border-radius:12px;padding:1.5rem;text-align:center;background:var(--offwhite);margin-bottom:1rem}
 .sig-canvas-wrap{background:white;border:1.5px dashed #C8E8FF;border-radius:8px;margin-bottom:0.75rem;overflow:hidden}
-canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
+canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none;display:block}
 .sig-actions{display:flex;gap:0.5rem;justify-content:center}
 .sig-btn{background:var(--offwhite);border:1.5px solid #E2EAF0;color:var(--muted);padding:0.4rem 1rem;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s}
 .sig-btn:hover{border-color:var(--cyan);color:var(--royal)}
 .sig-label-hint{font-size:0.72rem;color:var(--muted);margin-top:0.5rem}
+.sig-typed-input{width:100%;font-size:1.3rem;font-family:Georgia,serif;text-align:center;background:white;padding:1rem;border-radius:8px;border:1.5px solid #E2EAF0;color:var(--navy);outline:none}
+.sig-typed-input:focus{border-color:var(--cyan)}
 .check-group{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem}
-.check-item{display:flex;gap:0.85rem;align-items:flex-start}
+.check-item{display:flex;gap:0.85rem;align-items:flex-start;padding:4px;border-radius:6px;transition:background 0.2s}
+.check-item.missing{background:rgba(239,68,68,0.06)}
 .check-item input[type=checkbox]{width:20px;height:20px;border-radius:5px;accent-color:var(--royal);flex-shrink:0;margin-top:2px;cursor:pointer}
 .check-item label{font-size:0.85rem;color:#3A4A5A;line-height:1.6;cursor:pointer}
 .check-item label strong{color:var(--navy)}
 .submit-final{width:100%;background:linear-gradient(135deg,var(--royal),var(--cyan));color:white;border:none;padding:1.2rem;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;font-weight:800;cursor:pointer;transition:all 0.3s;margin-top:0.5rem;letter-spacing:0.02em;box-shadow:0 8px 30px rgba(26,63,191,0.3)}
 .submit-final:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(26,63,191,0.4)}
-.submit-final:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.submit-final:disabled{opacity:0.55;cursor:not-allowed;transform:none;box-shadow:none}
 .submit-note{text-align:center;font-size:0.78rem;color:var(--muted);margin-top:0.75rem;display:flex;align-items:center;justify-content:center;gap:0.4rem}
-#success-screen{display:none;text-align:center;padding:4rem 2rem}
+#submit-error{display:none;background:rgba(239,68,68,0.06);border:1.5px solid rgba(239,68,68,0.35);border-left:4px solid #EF4444;border-radius:10px;padding:1.25rem;margin-top:1.25rem;text-align:left}
+#submit-error.show{display:block}
+#submit-error h4{font-size:0.95rem;font-weight:800;color:#B91C1C;margin-bottom:0.4rem}
+#submit-error p{font-size:0.85rem;color:#7A1A1A;line-height:1.7;margin-bottom:0.85rem}
+.err-actions{display:flex;gap:0.6rem;flex-wrap:wrap}
+.err-btn{background:#B91C1C;color:white;border:none;padding:0.6rem 1.35rem;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.err-btn.alt{background:white;color:#B91C1C;border:1.5px solid rgba(185,28,28,0.4)}
+#success-screen{display:none;text-align:center;padding:0}
 #success-screen.show{display:block}
-.success-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;box-shadow:0 12px 40px rgba(34,197,94,0.35)}
+.success-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;box-shadow:0 12px 40px rgba(34,197,94,0.35);color:white}
 .success-id{display:inline-block;background:linear-gradient(135deg,var(--navy),var(--royal));color:var(--cyan);font-size:1.4rem;font-weight:800;padding:0.6rem 2rem;border-radius:10px;font-family:'Playfair Display',serif;letter-spacing:0.08em;margin:1rem 0}
-@media(max-width:640px){.frow{grid-template-columns:1fr}.pain-options{grid-template-columns:repeat(5,1fr)}.pain-opt .pain-desc{display:none}.consent-doc-body{padding:1.25rem}.form-section{padding:1.5rem}.patient-id-badge{flex-direction:column;text-align:center;gap:0.5rem}.step-connector{max-width:28px}.step-label{font-size:0.55rem}.step-circle{width:30px;height:30px;font-size:0.7rem}.sticky-progress{padding:0.6rem 3%}.nav-btns{flex-direction:column}.btn-next,.btn-back{width:100%;text-align:center}.phone-row{flex-wrap:wrap}.country-select{width:100%}}
+.wa-btn{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:white;padding:0.75rem 1.75rem;border-radius:50px;font-weight:700;text-decoration:none;font-size:0.88rem;margin-bottom:0.85rem}
+@media(max-width:640px){.frow{grid-template-columns:1fr}.pain-options{grid-template-columns:repeat(5,1fr)}.pain-opt .pain-desc{display:none}.consent-doc-body{padding:1.25rem}.form-section{padding:1.5rem}.patient-id-badge{flex-direction:column;text-align:center;gap:0.5rem}.step-connector{max-width:28px}.step-label{font-size:0.55rem}.step-circle{width:30px;height:30px;font-size:0.7rem}.sticky-progress{padding:0.6rem 3%}.nav-btns{flex-direction:column}.btn-next,.btn-back{width:100%;text-align:center}}
 </style>
 </head>
 <body>
 <nav>
   <a href="index.html" class="nav-logo">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" height="40" width="40"><path fill="#00AAFF" d="M795.26,28.1c-23.63-23.63-58.83-30.61-89.72-17.84-30.85,12.78-50.8,42.62-50.8,76.05v88.1c0,5.1-3.59,9.81-8.65,10.35-2.97.31-5.83-.7-7.91-2.78L480.36,24.17c-15.79-15.79-36.75-24.17-58.1-24.17-13.24,0-26.68,3.2-39.11,9.88-27.14,14.48-43.31,43.55-43.31,74.31v69.72c0,17.06-13.82,30.88-30.88,30.88h-56.4c-17.06,0-30.88,13.86-30.88,30.88v61.77l248.92,248.92c23.63,23.63,58.83,30.65,89.68,17.83,30.88-12.78,50.84-42.62,50.84-76.01v-88.1c0-5.1,3.59-9.84,8.65-10.35,2.97-.35,5.83.69,7.91,2.78l157.82,157.82c15.79,15.79,36.75,24.13,58.1,24.13,13.24,0,26.68-3.2,39.11-9.84,27.14-14.52,43.31-43.55,43.31-74.31v-69.76c0-17.06,13.82-30.88,30.88-30.88h56.4c17.06,0,30.88-13.82,30.88-30.88v-61.77L795.26,28.1Z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" height="40" width="40" aria-hidden="true"><path fill="#00AAFF" d="M795.26,28.1c-23.63-23.63-58.83-30.61-89.72-17.84-30.85,12.78-50.8,42.62-50.8,76.05v88.1c0,5.1-3.59,9.81-8.65,10.35-2.97.31-5.83-.7-7.91-2.78L480.36,24.17c-15.79-15.79-36.75-24.17-58.1-24.17-13.24,0-26.68,3.2-39.11,9.88-27.14,14.48-43.31,43.55-43.31,74.31v69.72c0,17.06-13.82,30.88-30.88,30.88h-56.4c-17.06,0-30.88,13.86-30.88,30.88v61.77l248.92,248.92c23.63,23.63,58.83,30.65,89.68,17.83,30.88-12.78,50.84-42.62,50.84-76.01v-88.1c0-5.1,3.59-9.84,8.65-10.35,2.97-.35,5.83.69,7.91,2.78l157.82,157.82c15.79,15.79,36.75,24.13,58.1,24.13,13.24,0,26.68-3.2,39.11-9.84,27.14-14.52,43.31-43.55,43.31-74.31v-69.76c0-17.06,13.82-30.88,30.88-30.88h56.4c17.06,0,30.88-13.82,30.88-30.88v-61.77L795.26,28.1Z"/></svg>
     <div class="nav-logo-text"><span class="t1">White<span>Rock</span></span><span class="t2">Wellness LTD</span></div>
   </a>
   <a href="index.html" class="back-link">&larr; Back to website</a>
@@ -159,11 +172,11 @@ canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
   <div id="success-screen">
     <div class="form-section">
       <div class="success-icon">&#10003;</div>
-      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:0.75rem">Consent Form Submitted!</h2>
-      <p style="color:var(--muted);font-size:0.95rem;max-width:440px;margin:0 auto 1.5rem;line-height:1.8">Thank you. Your patient record has been created. Your unique patient ID is:</p>
-      <div class="success-id" id="success-pid">WRW&ndash;1200</div>
-      <p style="color:var(--muted);font-size:0.82rem;margin-top:0.5rem">Please keep this ID for your records.</p>
-      <div style="background:var(--offwhite);border-radius:14px;padding:1.5rem;margin:2rem auto;max-width:400px;border:1px solid var(--border)">
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:0.75rem">Your consent form is saved</h2>
+      <p style="color:var(--muted);font-size:0.95rem;max-width:440px;margin:0 auto 0.5rem;line-height:1.8">Your patient record has been created. Your patient ID is:</p>
+      <div class="success-id" id="success-pid">&mdash;</div>
+      <p style="color:var(--muted);font-size:0.82rem;margin-top:0.5rem">Please save this ID &mdash; screenshot this screen or write it down. Quote it whenever you contact the clinic.</p>
+      <div style="background:var(--offwhite);border-radius:14px;padding:1.5rem;margin:2rem auto;max-width:400px;border:1px solid var(--border);text-align:left">
         <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);margin-bottom:1rem">What happens next</div>
         <div style="display:flex;flex-direction:column;gap:0.85rem">
           <div style="display:flex;align-items:flex-start;gap:0.75rem;font-size:0.85rem"><span style="width:24px;height:24px;background:var(--royal);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:700;flex-shrink:0">1</span>Our team reviews your form within 30 minutes to 1 hour</div>
@@ -172,71 +185,54 @@ canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
           <div style="display:flex;align-items:flex-start;gap:0.75rem;font-size:0.85rem"><span style="width:24px;height:24px;background:#22C55E;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:700;flex-shrink:0">&#10003;</span>Arrive at the clinic &mdash; everything is ready for you</div>
         </div>
       </div>
+      <div id="success-docs-note" style="display:none;background:rgba(245,158,11,0.08);border-left:3px solid #F59E0B;border-radius:0 8px 8px 0;padding:0.85rem 1rem;max-width:400px;margin:0 auto 1.5rem;font-size:0.8rem;color:#7A4A0A;text-align:left;line-height:1.7">Please also bring physical or digital copies of your scans and reports to your first appointment, in case any upload did not come through.</div>
+      <div>
+        <a class="wa-btn" id="wa-link" href="#" target="_blank" rel="noopener">&#128172; Message the clinic on WhatsApp</a>
+      </div>
       <a href="index.html" style="display:inline-block;background:var(--royal);color:white;padding:0.85rem 2.5rem;border-radius:50px;font-weight:700;text-decoration:none;font-size:0.95rem">Return to WhiteRock Wellness &rarr;</a>
     </div>
   </div>
   <form id="consent-form" onsubmit="return false">
   <!-- SECTION 1: PATIENT DETAILS -->
   <div class="form-section" id="sec1" data-section="1">
-    <div class="section-header"><div class="section-num">1</div><div><div class="section-title">Patient Details</div><div class="section-sub">Only Name and Phone are required &mdash; everything else helps us provide better care</div></div></div>
+    <div class="section-header"><div class="section-num">1</div><div><div class="section-title">Patient Details</div><div class="section-sub">Name, phone and an emergency contact are required &mdash; everything else helps us provide better care</div></div></div>
     <div class="patient-id-badge">
-      <div><div class="pid-label">Your Patient ID</div><div class="pid-number" id="patient-id-display">WRW&ndash;1200</div><div class="pid-date" id="pid-date-display">Issued: &mdash;</div></div>
+      <div><div class="pid-label">Your Patient ID</div><div class="pid-number" id="patient-id-display">Assigned when you submit</div><div class="pid-date" id="pid-date-display">&mdash;</div></div>
       <div class="pid-icon">&#128667;</div>
     </div>
     <div class="frow">
-      <div class="fg"><label>First Name <span class="req">*</span></label><input type="text" id="c-fname" placeholder="e.g. Amaka" required></div>
-      <div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" id="c-lname" placeholder="e.g. Okonkwo" required></div>
+      <div class="fg"><label for="c-fname">First Name <span class="req">*</span></label><input type="text" id="c-fname" placeholder="e.g. Amaka" required></div>
+      <div class="fg"><label for="c-lname">Last Name <span class="req">*</span></label><input type="text" id="c-lname" placeholder="e.g. Okonkwo" required></div>
     </div>
     <div class="frow">
-      <div class="fg"><label>Age</label><input type="number" id="c-age" placeholder="e.g. 34" min="1" max="120"></div>
-      <div class="fg"><label>Gender</label><select id="c-gender"><option value="">Select&hellip;</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+      <div class="fg"><label for="c-age">Age</label><input type="number" id="c-age" placeholder="e.g. 34" min="1" max="120"></div>
+      <div class="fg"><label for="c-gender">Gender</label><select id="c-gender"><option value="">Select&hellip;</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
     </div>
     <div class="frow">
       <div class="fg">
-        <label>Phone / WhatsApp <span class="req">*</span></label>
+        <label for="c-phone">Phone / WhatsApp <span class="req">*</span></label>
         <div class="phone-row">
-          <select id="c-phone-country" class="country-select"><option value="+234">&#127475;&#127468; +234</option><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+233">&#127468;&#127469; +233</option><option value="+254">&#127472;&#127466; +254</option><option value="+27">&#127487;&#127462; +27</option><option value="+971">&#127462;&#127466; +971</option><option value="+49">&#127465;&#127466; +49</option><option value="+33">&#127467;&#127479; +33</option></select>
+          <select id="c-phone-country" class="country-select" aria-label="Country code"><option value="+234">&#127475;&#127468; +234</option><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+233">&#127468;&#127469; +233</option><option value="+254">&#127472;&#127466; +254</option><option value="+27">&#127487;&#127462; +27</option><option value="+971">&#127462;&#127466; +971</option><option value="+49">&#127465;&#127466; +49</option><option value="+33">&#127467;&#127479; +33</option></select>
           <input type="tel" id="c-phone" placeholder="800 000 0000" required>
         </div>
       </div>
-      <div class="fg"><label>Email Address</label><input type="email" id="c-email" placeholder="your@email.com"></div>
+      <div class="fg"><label for="c-email">Email Address</label><input type="email" id="c-email" placeholder="your@email.com"></div>
     </div>
-    <div class="fg"><label>Home Address</label><input type="text" id="c-address" placeholder="e.g. 12 Adeola Odeku Street, Victoria Island, Lagos"></div>
-    <div class="frow">
-      <div class="fg"><label>Occupation</label><input type="text" id="c-occupation" placeholder="e.g. Software Engineer, Trader, Nurse"></div>
-      <div class="fg"><label>How did you hear about us?</label><select id="c-referral"><option value="">Select&hellip;</option><option>Google Search</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option><option>Friend or family referral</option><option>Doctor referral</option><option>WhatsApp</option><option>Walk-in / saw the clinic</option><option>Other</option></select></div>
-    </div>
-    <!-- EMERGENCY CONTACT — split Name + Phone -->
-    <div class="frow">
-      <div class="fg">
-        <label>Emergency Contact Name <span class="req">*</span></label>
-        <input type="text" id="c-emergency-name" placeholder="e.g. Emeka Obi" required>
+    <div class="fg"><label for="c-referral">How did you hear about us?</label><select id="c-referral"><option value="">Select&hellip;</option><option>Google Search</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option><option>Friend or family referral</option><option>Doctor referral</option><option>WhatsApp</option><option>Walk-in / saw the clinic</option><option>Other</option></select></div>
+    <div class="fg">
+      <label for="c-emergency-phone">Emergency Contact Phone <span class="req">*</span></label>
+      <div class="phone-row">
+        <select id="c-emergency-country" class="country-select" aria-label="Emergency contact country code"><option value="+234">&#127475;&#127468; +234</option><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+233">&#127468;&#127469; +233</option><option value="+254">&#127472;&#127466; +254</option><option value="+27">&#127487;&#127462; +27</option><option value="+971">&#127462;&#127466; +971</option><option value="+49">&#127465;&#127466; +49</option><option value="+33">&#127467;&#127479; +33</option></select>
+        <input type="tel" id="c-emergency-phone" placeholder="800 000 0000" required>
       </div>
-      <div class="fg">
-        <label>Emergency Contact Phone <span class="req">*</span></label>
-        <div class="phone-row">
-          <select id="c-emergency-country" class="country-select"><option value="+234">&#127475;&#127468; +234</option><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+233">&#127468;&#127469; +233</option><option value="+254">&#127472;&#127466; +254</option><option value="+27">&#127487;&#127462; +27</option><option value="+971">&#127462;&#127466; +971</option><option value="+49">&#127465;&#127466; +49</option><option value="+33">&#127467;&#127479; +33</option></select>
-          <input type="tel" id="c-emergency-phone" placeholder="800 000 0000" required>
-        </div>
-      </div>
+      <div class="hint">Someone we can call if you need help during a session.</div>
     </div>
     <div class="nav-btns"><button type="button" class="btn-next" onclick="goToStep(2)">Continue to Health Info &rarr;</button></div>
   </div>
   <!-- SECTION 2: HEALTH INFO -->
   <div class="form-section" id="sec2" data-section="2" style="display:none">
-    <div class="section-header"><div class="section-num">2</div><div><div class="section-title">Health &amp; Complaint Information</div><div class="section-sub">Only your main complaint is required &mdash; fill as much or as little as you like</div></div></div>
-    <div class="fg">
-      <label>Primary Complaint / What is bothering you? <span class="req">*</span></label>
-      <select id="c-complaint" required>
-        <option value="">Select your main issue&hellip;</option>
-        <optgroup label="Spine Conditions"><option>Scoliosis (curved spine)</option><option>Kyphosis (hunchback / upper spine)</option><option>Lordosis / Lower back pain</option><option>Spondylosis (spinal degeneration)</option><option>Spondylolisthesis (slipped vertebra)</option><option>Spondylitis / Ankylosing Spondylitis</option><option>Slipped / Herniated Disc</option></optgroup>
-        <optgroup label="Pain &amp; Nerve Issues"><option>Upper back pain</option><option>Neck pain or stiffness</option><option>Sciatica (pain shooting down leg)</option><option>Shoulder or arm pain</option><option>Knee or hip pain</option><option>Headaches or migraines</option><option>Indigestion / Acid Reflux (nerve-related)</option></optgroup>
-        <optgroup label="Lifestyle &amp; Wellness"><option>Bad posture correction</option><option>Work / desk-related back pain</option><option>Sports injury</option><option>Pregnancy back pain</option><option>Insomnia / Sleep disorder</option><option>Stress &amp; muscle tension</option><option>Corporate Wellness &amp; Retreat session</option></optgroup>
-        <optgroup label="Other"><option>General wellness &amp; prevention</option><option>Post-surgery rehabilitation</option><option>Not sure &mdash; need full assessment</option></optgroup>
-      </select>
-    </div>
-    <div class="fg"><label>Describe your symptoms in your own words</label><textarea id="c-symptoms" placeholder="When did it start? Where exactly is the pain? Does it spread? What makes it better or worse? Any previous treatment?" style="min-height:110px"></textarea><div class="hint">The more detail you provide, the better prepared your therapist will be.</div></div>
-    <div class="fg"><label>How long have you had this condition?</label><select id="c-duration"><option value="">Select&hellip;</option><option>Less than 1 week</option><option>1&ndash;4 weeks</option><option>1&ndash;3 months</option><option>3&ndash;6 months</option><option>6&ndash;12 months</option><option>1&ndash;3 years</option><option>More than 3 years</option><option>Since childhood</option></select></div>
+    <div class="section-header"><div class="section-num">2</div><div><div class="section-title">Your Symptoms</div><div class="section-sub">Tell us what is wrong, how bad it is, and where it hurts</div></div></div>
+    <div class="fg"><label for="c-symptoms">Describe your symptoms <span class="req">*</span></label><textarea id="c-symptoms" placeholder="When did it start? Where exactly is the pain? Does it spread? What makes it better or worse? Any previous treatment?" style="min-height:110px"></textarea><div class="hint">When did it start? Where exactly does it hurt? Does it spread? What makes it better or worse? The more detail, the better prepared your therapist will be.</div></div>
     <div class="pain-scale">
       <label class="pain-label">Current Pain Level <span class="req">*</span> <span style="font-size:0.68rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">&mdash; Select the level that best describes your pain right now</span></label>
       <div class="pain-options" id="pain-options">
@@ -250,28 +246,10 @@ canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
       <div class="pain-value-display"><span>No pain</span><span>Moderate</span><span>Worst imaginable</span></div>
       <input type="hidden" id="c-pain-level" value="">
     </div>
-    <div class="fg"><label>Previous treatments or surgeries</label><textarea id="c-prev-treatment" placeholder="e.g. Physiotherapy 2021, Paracetamol/NSAIDs, MRI scan, Surgery&hellip;"></textarea></div>
-    <div class="frow">
-      <div class="fg"><label>Known allergies?</label><select id="c-allergies"><option value="">Select&hellip;</option><option>No known allergies</option><option>Drug allergies</option><option>Food allergies</option><option>Latex allergy</option><option>Multiple allergies</option></select></div>
-      <div class="fg"><label>Current medication?</label><input type="text" id="c-medication" placeholder="e.g. Ibuprofen, Amlodipine, or None"></div>
-    </div>
-    <div class="fg">
-      <label>Relevant medical history (tick all that apply)</label>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.6rem;margin-top:0.6rem">
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Osteoporosis" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> Osteoporosis / Bone loss</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Arthritis" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> Arthritis</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Diabetes" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> Diabetes</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Hypertension" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> High blood pressure</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Stroke" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> Prior stroke or heart condition</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Cancer" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> Cancer (any history)</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="Pregnancy" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> Currently pregnant</label>
-        <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400;background:var(--sky);border:1.5px solid rgba(0,170,255,0.25);border-radius:10px;padding:0.65rem 0.9rem"><input type="checkbox" name="history" value="None" style="width:18px;height:18px;accent-color:var(--royal);flex-shrink:0"> None of the above</label>
-      </div>
-    </div>
     <!-- BODY PAIN DIAGRAM -->
     <div class="fg" style="margin-top:0.5rem">
       <label>Where is your pain? <span class="req">*</span> <span style="font-size:0.68rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">Tap the body to mark all pain areas</span></label>
-      <div style="background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:14px;padding:1.25rem;margin-top:0.5rem">
+      <div style="background:var(--offwhite);border:1.5px solid #E2EAF0;border-radius:14px;padding:1.25rem;margin-top:0.5rem" id="pain-diagram-box">
         <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
           <div style="text-align:center">
             <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.5rem">Front</div>
@@ -348,34 +326,21 @@ canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
         </div>
       </div>
     </div>
-    <div class="fg"><label>What is your main goal for this treatment?</label><input type="text" id="c-goal" placeholder="e.g. Sit through a full workday without pain, return to football, sleep without waking&hellip;"><div class="hint">Your therapist uses this as a measurable target for your recovery.</div></div>
-    <div style="background:linear-gradient(135deg,rgba(26,63,191,0.04),rgba(0,170,255,0.03));border:1.5px solid rgba(0,170,255,0.15);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem">
-      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--royal);margin-bottom:1.25rem">Lifestyle snapshot</div>
-      <div class="frow" style="margin-bottom:1rem">
-        <div class="fg" style="margin-bottom:0"><label>Hours sitting daily</label><select id="c-sitting"><option value="">Select&hellip;</option><option>Less than 2 hours</option><option>2&ndash;4 hours</option><option>4&ndash;6 hours</option><option>6&ndash;8 hours</option><option>8&ndash;10 hours</option><option>More than 10 hours</option></select></div>
-        <div class="fg" style="margin-bottom:0"><label>Exercise frequency</label><select id="c-exercise"><option value="">Select&hellip;</option><option>Never / rarely</option><option>1&ndash;2 times a week</option><option>3&ndash;4 times a week</option><option>5+ times a week</option><option>Professional athlete</option></select></div>
-      </div>
-      <div class="frow" style="margin-bottom:1rem">
-        <div class="fg" style="margin-bottom:0"><label>Usual sleeping position</label><select id="c-sleep-pos"><option value="">Select&hellip;</option><option>On my back</option><option>On my side (left)</option><option>On my side (right)</option><option>On my stomach</option><option>Varies</option></select></div>
-        <div class="fg" style="margin-bottom:0"><label>Current stress level</label><select id="c-stress"><option value="">Select&hellip;</option><option>Low &mdash; generally calm</option><option>Moderate &mdash; manageable</option><option>High &mdash; frequently stressed</option><option>Very high &mdash; constantly overwhelmed</option></select></div>
-      </div>
-      <div class="fg" style="margin-bottom:0"><label>Type of work / daily activity</label><select id="c-work-type"><option value="">Select&hellip;</option><option>Desk / office work (mostly sitting)</option><option>Standing work (retail, teaching, healthcare)</option><option>Physical / manual labour</option><option>Driving (commercial or long-distance)</option><option>Mix of sitting and moving</option><option>Student</option><option>Stay-at-home / not currently working</option><option>Retired</option></select></div>
-    </div>
     <div class="nav-btns"><button type="button" class="btn-back" onclick="goToStep(1)">&larr; Back</button><button type="button" class="btn-next" onclick="goToStep(3)">Continue to Documents &rarr;</button></div>
   </div>
   <!-- SECTION 3: DOCUMENTS -->
   <div class="form-section" id="sec3" data-section="3" style="display:none">
     <div class="section-header"><div class="section-num">3</div><div><div class="section-title">Medical Documents &mdash; Optional</div><div class="section-sub">Skip this section if you have no documents &mdash; you can bring them on the day</div></div></div>
     <div class="upload-zone" id="upload-zone">
-      <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dcm" onchange="handleFiles(this.files)">
+      <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,.heic" onchange="handleFiles(this.files)" aria-label="Upload medical documents">
       <span class="upload-icon">&#128193;</span>
       <div class="upload-title">Tap to upload or drag &amp; drop</div>
       <div class="upload-sub">X-rays, MRI scans, reports, referral letters</div>
-      <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.75rem"><span class="upload-badge">PDF</span><span class="upload-badge">JPG / PNG</span><span class="upload-badge">HEIC</span><span class="upload-badge">Max 50MB total</span></div>
+      <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.75rem"><span class="upload-badge">PDF</span><span class="upload-badge">JPG / PNG</span><span class="upload-badge">HEIC</span><span class="upload-badge">Max 10MB total</span></div>
     </div>
     <div id="file-list"></div>
-    <div id="file-size-warning" style="display:none;color:#EF4444;font-size:0.8rem;margin-top:0.5rem;font-weight:600">&#9888; Total file size exceeds 50MB. Please remove some files.</div>
-    <div class="hint" style="margin-top:0.75rem">Having your documents available helps Dr. Paul understand your condition more deeply before your first session. You can also bring physical copies on the day.</div>
+    <div id="file-size-warning" style="display:none;color:#EF4444;font-size:0.8rem;margin-top:0.5rem;font-weight:600">&#9888; Total file size is over 10MB. Remove a file, or bring the rest to your appointment.</div>
+    <div class="hint" style="margin-top:0.75rem">Having your documents available helps Dr. Paul understand your condition more deeply before your first session. Large scans can be slow to upload on mobile data &mdash; if in doubt, bring them on the day instead.</div>
     <div class="nav-btns"><button type="button" class="btn-back" onclick="goToStep(2)">&larr; Back</button><button type="button" class="btn-next" onclick="goToStep(4)">Continue to Consent &rarr;</button></div>
   </div>
   <!-- SECTION 4: CONSENT -->
@@ -390,7 +355,7 @@ canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
         <div class="consent-clause"><h4>Known Risks &amp; Contraindications</h4><p>As with all clinical interventions, chiropractic care carries a small but documented risk profile. Known risks include temporary soreness lasting 24&ndash;72 hours, temporary increase in pain intensity, minor bruising at points of soft tissue treatment, and temporary nerve sensitivity. You confirm that you have disclosed all relevant medical history. WhiteRock Wellness cannot be held liable for adverse outcomes arising from <strong>undisclosed medical information</strong>.</p></div>
         <div class="consent-clause"><h4>Voluntary Consent &amp; Right to Withdraw</h4><p>Your consent to treatment is entirely voluntary. You have the right to withdraw consent at any time during a session by clearly communicating this to your treating practitioner. However, <strong>partial or incomplete treatment courses are not grounds for a fee refund</strong>.</p></div>
         <div class="consent-clause"><h4>Medical History Accuracy</h4><p>You warrant that all medical information provided is <strong>accurate, complete, and truthful</strong> to the best of your knowledge. Withholding or misrepresenting material medical information is a breach of this Agreement.</p></div>
-        <div class="consent-clause"><h4>Confidentiality &amp; Data Protection</h4><p>All personal and medical information is held in strict confidence. Your data is used <strong>solely for clinical care and operational records</strong>. We do not share your information with third parties without your explicit consent, except where required by Nigerian law or in a medical emergency. By submitting this form, you consent to WhiteRock Wellness retaining your records for a minimum of seven (7) years.</p></div>
+        <div class="consent-clause"><h4>Confidentiality &amp; Data Protection</h4><p>All personal and medical information is held in strict confidence. Your data is used <strong>solely for clinical care and operational records</strong>. We do not share your information with third parties without your explicit consent, except where required by Nigerian law or in a medical emergency. By submitting this form, you consent to WhiteRock Wellness retaining your records for a minimum of seven (7) years. To request a copy of your records, or to ask a question about how your data is handled, contact the clinic on <strong>+234 816 284 7976</strong>.</p></div>
         <div class="consent-clause"><h4>Payment Terms</h4><p>All consultation and treatment fees are due at the time of service. The initial consultation fee is <strong>&#8358;20,000 per session</strong>. Subsequent session fees may vary depending on the treatment modality. Payment may be made by cash or bank transfer. WhiteRock Wellness does not currently accept HMO coverage.</p></div>
         <div class="consent-clause"><h4>&#9940; STRICT NO-REFUND POLICY</h4><div class="warning-box"><strong>NO REFUND POLICY &mdash; PLEASE READ CAREFULLY BEFORE PROCEEDING.</strong><br><br>All fees paid to WhiteRock Wellness LTD are <strong>strictly non-refundable</strong>. This applies without exception to consultation fees, session fees paid for treatment commenced or partially completed, package or prepaid session fees, and fees paid where the patient experiences expected discomfort or temporary pain during or following adjustment &mdash; as explicitly disclosed in this Agreement.<br><br><strong>Post-treatment discomfort is a clinically normal and expected outcome of chiropractic and bone-setting procedures and does not constitute a service failure. Cash refunds will not be issued under any circumstances.</strong></div></div>
         <div class="consent-clause"><h4>Appointment Cancellation Policy</h4><p>We respectfully request a minimum of <strong>24 hours notice</strong> for appointment cancellations or rescheduling. Late cancellations (within 24 hours) or no-shows may result in forfeiture of the session fee or deposit.</p></div>
@@ -411,63 +376,92 @@ canvas#sigCanvas{width:100%;height:140px;cursor:crosshair;touch-action:none}
       <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.75rem">Patient Signature <span style="color:#EF4444">*</span></div>
       <div>
         <div class="sig-tab-btns"><button type="button" class="sig-tab active" id="tab-draw" onclick="switchSigTab('draw')">Draw signature</button><button type="button" class="sig-tab" id="tab-type" onclick="switchSigTab('type')">Type name instead</button></div>
-        <div id="sig-draw-panel" class="sig-area" style="border-radius:0 0 12px 12px;border-top:none"><div class="sig-canvas-wrap"><canvas id="sigCanvas" width="800" height="140"></canvas></div><div class="sig-actions"><button type="button" class="sig-btn" onclick="clearSig()">Clear &amp; redraw</button></div><div class="sig-label-hint">Draw with finger (phone) or mouse (desktop)</div></div>
-        <div id="sig-type-panel" style="display:none;background:var(--offwhite);border:1.5px solid #E2EAF0;border-top:none;border-radius:0 0 12px 12px;padding:1.25rem"><input type="text" id="sig-typed-name" placeholder="Type your full legal name..." style="width:100%;font-size:1.3rem;font-family:Georgia,serif;text-align:center;border:none;background:white;padding:1rem;border-radius:8px;border:1.5px solid #E2EAF0;color:var(--navy)"><div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;text-align:center">Typing your name here constitutes a legally binding electronic signature</div></div>
+        <div id="sig-draw-panel" class="sig-area" style="border-radius:0 0 12px 12px;border-top:none"><div class="sig-canvas-wrap"><canvas id="sigCanvas" width="800" height="140"></canvas></div><div class="sig-actions"><button type="button" class="sig-btn" onclick="clearSig()">Clear &amp; redraw</button></div><div class="sig-label-hint">Draw with finger (phone) or mouse (desktop). Keep your phone in one orientation while signing.</div></div>
+        <div id="sig-type-panel" style="display:none;background:var(--offwhite);border:1.5px solid #E2EAF0;border-top:none;border-radius:0 0 12px 12px;padding:1.25rem"><input type="text" id="sig-typed-name" class="sig-typed-input" placeholder="Type your full legal name..."><div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;text-align:center">Typing your name here constitutes a legally binding electronic signature</div></div>
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;background:var(--offwhite);border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;border:1px solid var(--border)"><div style="font-size:0.82rem;color:var(--muted)">Date of Agreement</div><div style="font-size:0.95rem;font-weight:700;color:var(--navy)" id="consent-date-display">&mdash;</div></div>
     <div style="margin-top:2rem">
       <div class="nav-btns" style="border-top:none;margin-top:0;padding-top:0;margin-bottom:1rem"><button type="button" class="btn-back" onclick="goToStep(3)">&larr; Back to Documents</button></div>
       <button type="button" class="submit-final" onclick="submitConsent()" id="submit-btn">Submit Patient Consent Form &rarr;</button>
-      <div class="submit-note">&#128274; Your information is encrypted and stored securely. We never share your data with third parties.</div>
+      <div class="submit-note">&#128274; Your information is sent over a secure connection and stored in the clinic's private records.</div>
+      <div id="submit-error" role="alert">
+        <h4 id="err-title">Your form did not reach the clinic</h4>
+        <p id="err-body">Nothing has been saved yet, so please try again. Your answers are still filled in on this page &mdash; don't close it.</p>
+        <div class="err-actions">
+          <button type="button" class="err-btn" onclick="submitConsent()">Try submitting again</button>
+          <a class="err-btn alt" href="https://wa.me/2348162847976" target="_blank" rel="noopener">Send us a WhatsApp instead</a>
+          <a class="err-btn alt" href="tel:+2348162847976">Call +234 816 284 7976</a>
+        </div>
+      </div>
     </div>
   </div>
   </form>
 </div>
 <script>
-// PAIN AREAS
-let painAreas=new Set();
-function togglePain(el,label){if(painAreas.has(label)){painAreas.delete(label);el.classList.remove('selected');el.setAttribute('fill','transparent');}else{painAreas.add(label);el.classList.add('selected');el.setAttribute('fill','rgba(239,68,68,0.4)');}updatePainDisplay();}
-function updatePainDisplay(){const d=document.getElementById('pain-areas-display'),i=document.getElementById('c-pain-areas');if(painAreas.size===0){d.textContent='None \u2014 tap the body diagram above';d.style.color='var(--muted)';i.value='';}else{const a=Array.from(painAreas);d.textContent=a.join(' \u00b7 ');d.style.color='var(--royal)';i.value=a.join(', ');}}
-function clearPainAreas(){painAreas.clear();document.querySelectorAll('.pzone.selected').forEach(el=>{el.classList.remove('selected');el.setAttribute('fill','transparent');});updatePainDisplay();}
+/* ============================================================
+   WHERE THIS FORM SENDS DATA
+   ------------------------------------------------------------
+   SUBMIT_ENDPOINT is the address this form posts to.
 
-// SIG TABS
-let sigMode='draw';
-function switchSigTab(mode){sigMode=mode;document.getElementById('sig-draw-panel').style.display=mode==='draw'?'':'none';document.getElementById('sig-type-panel').style.display=mode==='type'?'':'none';document.getElementById('tab-draw').classList.toggle('active',mode==='draw');document.getElementById('tab-type').classList.toggle('active',mode==='type');}
+   Right now it points straight at the Power Automate webhook,
+   which means the address is visible to anyone who views this
+   page's source. That lets a stranger push junk records into
+   your Patients list.
 
-// PATIENT ID
-function generatePatientID(){return 1200+Math.floor(Math.random()*80);}
-const patientNum=generatePatientID();
-const patientIDStr='WRW\u2013'+patientNum;
+   To close that hole: deploy the Netlify function (see the
+   instructions supplied with this file), then change the line
+   below to:
+
+       const SUBMIT_ENDPOINT = '/api/submit-consent';
+
+   Nothing else in this file needs to change.
+   ============================================================ */
+const POWER_AUTOMATE_URL='https://default89eeb06bf74d4def9463ffa01a2e83.66.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/217c95c781d94a49af324744020b0a1e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7gBGcRAOp4V6FOXuhsFARqz6yS-ICKWcuIoAMGKFBXs';
+const SUBMIT_ENDPOINT=POWER_AUTOMATE_URL;
+const CLINIC_WHATSAPP='2348162847976';
+const SUBMIT_TIMEOUT_MS=45000;
+const MAX_SIZE=10*1024*1024;
+
+// ---------- DATE ----------
 const now=new Date();
 const dateStr=now.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-const timeStr=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-document.getElementById('patient-id-display').textContent=patientIDStr;
-document.getElementById('pid-date-display').textContent='Issued: '+dateStr+' at '+timeStr;
+document.getElementById('pid-date-display').textContent='Today: '+dateStr;
 document.getElementById('consent-date-display').textContent=dateStr;
-document.getElementById('success-pid').textContent=patientIDStr;
 
-// PAIN SCALE
+// ---------- PAIN AREAS ----------
+let painAreas=new Set();
+function togglePain(el,label){if(painAreas.has(label)){painAreas.delete(label);el.classList.remove('selected');el.setAttribute('fill','transparent');}else{painAreas.add(label);el.classList.add('selected');el.setAttribute('fill','rgba(239,68,68,0.4)');}updatePainDisplay();}
+function updatePainDisplay(){const d=document.getElementById('pain-areas-display'),i=document.getElementById('c-pain-areas');if(painAreas.size===0){d.textContent='None \u2014 tap the body diagram above';d.style.color='var(--muted)';i.value='';}else{const a=Array.from(painAreas);d.textContent=a.join(' \u00b7 ');d.style.color='var(--royal)';i.value=a.join(', ');document.getElementById('pain-diagram-box').style.borderColor='#E2EAF0';}}
+function clearPainAreas(){painAreas.clear();document.querySelectorAll('.pzone.selected').forEach(el=>{el.classList.remove('selected');el.setAttribute('fill','transparent');});updatePainDisplay();}
+
+// ---------- SIGNATURE TABS ----------
+let sigMode='draw';
+function switchSigTab(mode){sigMode=mode;document.getElementById('sig-draw-panel').style.display=mode==='draw'?'':'none';document.getElementById('sig-type-panel').style.display=mode==='type'?'':'none';document.getElementById('tab-draw').classList.toggle('active',mode==='draw');document.getElementById('tab-type').classList.toggle('active',mode==='type');if(mode==='draw')setTimeout(resizeCanvas,60);}
+
+// ---------- PAIN SCALE ----------
 let selectedPain='';
-function selectPain(el){document.querySelectorAll('.pain-opt').forEach(o=>{o.classList.remove('selected');o.style.borderColor='#E2EAF0';o.style.background='';});el.classList.add('selected');el.style.borderColor=el.dataset.color;el.style.background=el.dataset.bg;const pct=((parseInt(el.dataset.level)-1)/4)*100;document.getElementById('pain-marker').style.left=pct+'%';selectedPain=el.querySelector('.pain-num').textContent;document.getElementById('c-pain-level').value=selectedPain;}
+function selectPain(el){document.querySelectorAll('.pain-opt').forEach(o=>{o.classList.remove('selected');o.style.borderColor='#E2EAF0';o.style.background='';});el.classList.add('selected');el.style.borderColor=el.dataset.color;el.style.background=el.dataset.bg;const pct=((parseInt(el.dataset.level)-1)/4)*100;document.getElementById('pain-marker').style.left=pct+'%';selectedPain=el.querySelector('.pain-num').textContent;document.getElementById('c-pain-level').value=selectedPain;document.getElementById('pain-options').style.outline='none';}
 
-// FILE UPLOAD
+// ---------- FILE UPLOAD ----------
 let uploadedFiles=[];
-const MAX_SIZE=50*1024*1024;
 function handleFiles(files){for(let f of files){if(!uploadedFiles.find(u=>u.name===f.name&&u.size===f.size))uploadedFiles.push(f);}renderFiles();}
-function renderFiles(){const list=document.getElementById('file-list'),warn=document.getElementById('file-size-warning');list.innerHTML='';let total=0;uploadedFiles.forEach((f,i)=>{total+=f.size;const size=f.size>1024*1024?(f.size/1024/1024).toFixed(1)+' MB':Math.round(f.size/1024)+' KB';const div=document.createElement('div');div.className='file-item';div.innerHTML='<span>&#128196;</span><span class="file-item-name">'+f.name+'</span><span class="file-item-size">'+size+'</span><button class="file-item-remove" onclick="removeFile('+i+')" title="Remove">&#10005;</button>';list.appendChild(div);});warn.style.display=total>MAX_SIZE?'block':'none';}
+function totalFileSize(){return uploadedFiles.reduce((a,f)=>a+f.size,0);}
+function renderFiles(){const list=document.getElementById('file-list'),warn=document.getElementById('file-size-warning');list.innerHTML='';uploadedFiles.forEach((f,i)=>{const size=f.size>1024*1024?(f.size/1024/1024).toFixed(1)+' MB':Math.round(f.size/1024)+' KB';const div=document.createElement('div');div.className='file-item';const icon=document.createElement('span');icon.textContent='\uD83D\uDCC4';const nm=document.createElement('span');nm.className='file-item-name';nm.textContent=f.name;const sz=document.createElement('span');sz.className='file-item-size';sz.textContent=size;const rm=document.createElement('button');rm.type='button';rm.className='file-item-remove';rm.title='Remove';rm.textContent='\u2715';rm.onclick=()=>removeFile(i);div.appendChild(icon);div.appendChild(nm);div.appendChild(sz);div.appendChild(rm);list.appendChild(div);});warn.style.display=totalFileSize()>MAX_SIZE?'block':'none';}
 function removeFile(i){uploadedFiles.splice(i,1);renderFiles();}
 const zone=document.getElementById('upload-zone');
 zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--cyan)';zone.style.background='#D8EFFF'});
 zone.addEventListener('dragleave',()=>{zone.style.borderColor='#C8E8FF';zone.style.background='var(--sky)'});
 zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='#C8E8FF';zone.style.background='var(--sky)';handleFiles(e.dataTransfer.files);});
+function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.onerror=()=>reject(new Error('read failed'));r.readAsDataURL(file);});}
 
-// SIGNATURE CANVAS
+// ---------- SIGNATURE CANVAS ----------
 const canvas=document.getElementById('sigCanvas');
 const ctx=canvas.getContext('2d');
 let drawing=false,hasSig=false;
-function resizeCanvas(){const wrap=canvas.parentElement;if(!wrap||wrap.offsetWidth===0)return;const w=wrap.offsetWidth,ratio=window.devicePixelRatio||1;canvas.width=w*ratio;canvas.height=140*ratio;canvas.style.width=w+'px';canvas.style.height='140px';ctx.setTransform(1,0,0,1,0,0);ctx.scale(ratio,ratio);ctx.strokeStyle='#0A1628';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';}
-window.addEventListener('resize',resizeCanvas);
+function styleCtx(){const ratio=window.devicePixelRatio||1;ctx.setTransform(1,0,0,1,0,0);ctx.scale(ratio,ratio);ctx.strokeStyle='#0A1628';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';}
+function resizeCanvas(){const wrap=canvas.parentElement;if(!wrap||wrap.offsetWidth===0)return;const w=wrap.offsetWidth,ratio=window.devicePixelRatio||1;const newW=Math.round(w*ratio);if(canvas.width===newW&&hasSig)return;canvas.width=newW;canvas.height=Math.round(140*ratio);canvas.style.width=w+'px';canvas.style.height='140px';styleCtx();hasSig=false;}
+window.addEventListener('resize',()=>{resizeCanvas();});
 function getPos(e,c){const r=c.getBoundingClientRect();return e.touches?{x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top}:{x:e.clientX-r.left,y:e.clientY-r.top};}
 canvas.addEventListener('mousedown',e=>{drawing=true;const p=getPos(e,canvas);ctx.beginPath();ctx.moveTo(p.x,p.y)});
 canvas.addEventListener('mousemove',e=>{if(!drawing)return;const p=getPos(e,canvas);ctx.lineTo(p.x,p.y);ctx.stroke();hasSig=true;});
@@ -476,50 +470,131 @@ canvas.addEventListener('mouseleave',()=>drawing=false);
 canvas.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;const p=getPos(e,canvas);ctx.beginPath();ctx.moveTo(p.x,p.y);},{passive:false});
 canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=getPos(e,canvas);ctx.lineTo(p.x,p.y);ctx.stroke();hasSig=true;},{passive:false});
 canvas.addEventListener('touchend',()=>drawing=false);
-function clearSig(){ctx.clearRect(0,0,canvas.width,canvas.height);hasSig=false;}
+function clearSig(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();hasSig=false;}
+function signatureDataURL(){try{return canvas.toDataURL('image/png');}catch(e){return '';}}
 
-// FORM SUBMISSION
+// ---------- ERROR PANEL ----------
+function showSubmitError(title,body){const box=document.getElementById('submit-error');document.getElementById('err-title').textContent=title;document.getElementById('err-body').textContent=body;box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});}
+function hideSubmitError(){document.getElementById('submit-error').classList.remove('show');}
+
+// ---------- SUBMIT ----------
+let submitting=false;
 async function submitConsent(){
-  const required=[{id:'c-fname'},{id:'c-lname'},{id:'c-phone'},{id:'c-complaint'},{id:'c-emergency-name'},{id:'c-emergency-phone'}];
+  if(submitting)return;
+  hideSubmitError();
+
+  const required=[{id:'c-fname'},{id:'c-lname'},{id:'c-phone'},{id:'c-symptoms'},{id:'c-emergency-phone'}];
   let ok=true;
   required.forEach(r=>{const el=document.getElementById(r.id);if(!el||!el.value.trim()){if(el)el.style.borderColor='#EF4444';ok=false;}else el.style.borderColor='#E2EAF0';});
-  if(!selectedPain){document.querySelector('.pain-options').style.outline='2px solid #EF4444';document.querySelector('.pain-options').style.borderRadius='12px';ok=false;}
-  else{document.querySelector('.pain-options').style.outline='none';}
-  ['chk1','chk2','chk3','chk4','chk5'].forEach(id=>{const el=document.getElementById(id);if(!el.checked){ok=false;el.parentElement.style.background='rgba(239,68,68,0.06)';el.parentElement.style.borderRadius='6px';el.parentElement.style.padding='4px';}else{el.parentElement.style.background='';el.parentElement.style.padding='';}});
-  const typedName=document.getElementById('sig-typed-name')?.value?.trim();
-  const sigValid=(sigMode==='draw'&&hasSig)||(sigMode==='type'&&typedName&&typedName.length>2);
-  if(!sigValid){alert('Please provide your signature \u2014 either draw it or type your full name.');ok=false;}
-  if(!ok){alert('Please complete all required fields, select your pain level, tick all consent boxes, and provide your signature.');window.scrollTo({top:document.getElementById('sec1').offsetTop-100,behavior:'smooth'});return;}
-  if(uploadedFiles.reduce((a,f)=>a+f.size,0)>MAX_SIZE){alert('Your uploaded files exceed 50MB. Please remove some files.');return;}
+  if(!selectedPain){const po=document.getElementById('pain-options');po.style.outline='2px solid #EF4444';po.style.borderRadius='12px';ok=false;}
+  if(painAreas.size===0){document.getElementById('pain-diagram-box').style.borderColor='#EF4444';ok=false;}
+  ['chk1','chk2','chk3','chk4','chk5'].forEach(id=>{const el=document.getElementById(id);el.parentElement.classList.toggle('missing',!el.checked);if(!el.checked)ok=false;});
+  const typedName=document.getElementById('sig-typed-name')?.value?.trim()||'';
+  const sigValid=(sigMode==='draw'&&hasSig)||(sigMode==='type'&&typedName.length>2);
+  if(!ok||!sigValid){
+    showSubmitError('Some required answers are missing','Check the fields outlined in red above \u2014 your name, phone, emergency contact number, your symptom description, pain level, pain areas, all five tick boxes, and your signature.');
+    return;
+  }
 
+  const ageVal=parseInt(document.getElementById('c-age').value||'0',10);
+  if(ageVal&&ageVal<18){
+    if(!confirm('This patient is under 18. A parent or legal guardian must complete and sign this form on their behalf.\n\nPress OK to confirm you are the parent or legal guardian.')){return;}
+  }
+
+  if(totalFileSize()>MAX_SIZE){
+    showSubmitError('Your uploads are too large','Total file size is over 10MB. Remove a file and submit again \u2014 you can bring the rest to your appointment.');
+    return;
+  }
+
+  submitting=true;
   const btn=document.getElementById('submit-btn');
-  btn.disabled=true;btn.textContent='Submitting\u2026';
+  btn.disabled=true;btn.textContent='Sending to the clinic\u2026';
 
-  // Combine country code + phone (strip leading zeros)
   const phoneCode=document.getElementById('c-phone-country').value||'+234';
-  const phoneNum=document.getElementById('c-phone').value.trim().replace(/^0+/,'');
+  const phoneNum=document.getElementById('c-phone').value.trim().replace(/^0+/,'').replace(/\s+/g,'');
   const fullPhone=phoneCode+phoneNum;
-
   const emergCode=document.getElementById('c-emergency-country').value||'+234';
-  const emergNum=document.getElementById('c-emergency-phone').value.trim().replace(/^0+/,'');
-  const emergName=document.getElementById('c-emergency-name').value.trim();
-  const fullEmerg=emergName+' \u2014 '+emergCode+emergNum;
+  const emergNum=document.getElementById('c-emergency-phone').value.trim().replace(/^0+/,'').replace(/\s+/g,'');
+  const fullEmerg=emergCode+emergNum;
+  const name=document.getElementById('c-fname').value.trim()+' '+document.getElementById('c-lname').value.trim();
+  const symptoms=document.getElementById('c-symptoms').value.trim();
+  const complaint=symptoms.length>90?symptoms.slice(0,90)+'\u2026':symptoms;
 
-  const name=document.getElementById('c-fname').value+' '+document.getElementById('c-lname').value;
-  const complaint=document.getElementById('c-complaint').value;
-  const waMsg=encodeURIComponent('NEW PATIENT CONSENT SUBMITTED\n\nPatient ID: '+patientIDStr+'\nName: '+name+'\nPhone: '+fullPhone+'\nComplaint: '+complaint+'\nPain Level: '+selectedPain+'/10\nSubmitted: '+dateStr+'\n\nPlease review the full patient record in the staff portal.');
+  let attachments=[];
+  try{
+    for(const f of uploadedFiles){
+      attachments.push({Name:f.name,Type:f.type||'application/octet-stream',SizeBytes:f.size,ContentBase64:await fileToBase64(f)});
+    }
+  }catch(e){attachments=[];}
 
-  const LISTS_URL='https://default89eeb06bf74d4def9463ffa01a2e83.66.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/217c95c781d94a49af324744020b0a1e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7gBGcRAOp4V6FOXuhsFARqz6yS-ICKWcuIoAMGKFBXs';
-  const listData={PatientName:name,PatientID:patientIDStr,Phone:fullPhone,Email:document.getElementById('c-email').value||'',Age:document.getElementById('c-age').value||'',Gender:document.getElementById('c-gender').value||'',Address:document.getElementById('c-address').value||'',Occupation:document.getElementById('c-occupation').value||'',EmergencyContact:fullEmerg,Referral:document.getElementById('c-referral').value||'',PrimaryComplaint:complaint,Symptoms:document.getElementById('c-symptoms').value||'',Duration:document.getElementById('c-duration').value||'',PainLevel:selectedPain,PainAreas:document.getElementById('c-pain-areas').value||'',TreatmentGoal:document.getElementById('c-goal').value||'',HoursSitting:document.getElementById('c-sitting').value||'',Exercise:document.getElementById('c-exercise').value||'',SleepingPosition:document.getElementById('c-sleep-pos').value||'',StressLevel:document.getElementById('c-stress').value||'',WorkType:document.getElementById('c-work-type').value||'',PreviousTreatment:document.getElementById('c-prev-treatment').value||'',Allergies:document.getElementById('c-allergies').value||'',CurrentMedication:document.getElementById('c-medication').value||'',MedicalHistory:Array.from(document.querySelectorAll('input[name="history"]:checked')).map(cb=>cb.value).join(', ')||'None',DocumentsUploaded:uploadedFiles.length>0?'Yes':'No',SignatureType:sigMode==='type'?'Typed':'Drawn',SubmittedAt:new Date().toISOString()};
-  try{await fetch(LISTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(listData)});}catch(err){console.log('Submission:',err);}
+  const payload={
+    PatientName:name,
+    Phone:fullPhone,
+    Email:document.getElementById('c-email').value.trim()||'',
+    Age:document.getElementById('c-age').value||'',
+    Gender:document.getElementById('c-gender').value||'',
+    EmergencyContact:fullEmerg,
+    EmergencyContactPhone:fullEmerg,
+    Referral:document.getElementById('c-referral').value||'',
+    Symptoms:symptoms,
+    PainLevel:selectedPain,
+    PainAreas:document.getElementById('c-pain-areas').value||'',
+    // --- consent audit trail ---
+    ConsentReadAgreement:document.getElementById('chk1').checked?'Yes':'No',
+    ConsentNoRefund:document.getElementById('chk2').checked?'Yes':'No',
+    ConsentInfoAccurate:document.getElementById('chk3').checked?'Yes':'No',
+    ConsentVoluntaryTreatment:document.getElementById('chk4').checked?'Yes':'No',
+    ConsentAgeConfirmed:document.getElementById('chk5').checked?'Yes':'No',
+    ConsentVersion:'2026-08-v2',
+    SignatureType:sigMode==='type'?'Typed':'Drawn',
+    SignatureName:sigMode==='type'?typedName:'',
+    SignatureImage:sigMode==='draw'?signatureDataURL():'',
+    SignedOnDevice:navigator.userAgent||'',
+    // --- documents ---
+    DocumentsUploaded:uploadedFiles.length>0?'Yes':'No',
+    DocumentCount:uploadedFiles.length,
+    DocumentNames:uploadedFiles.map(f=>f.name).join(', '),
+    Attachments:attachments,
+    SubmittedAt:new Date().toISOString()
+  };
 
-  document.getElementById('consent-form').style.display='none';
-  const ss=document.getElementById('success-screen');ss.style.display='block';ss.classList.add('show');
-  window.scrollTo({top:0,behavior:'smooth'});
-  window.open('https://wa.me/2348162847976?text='+waMsg,'_blank');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),SUBMIT_TIMEOUT_MS);
+  try{
+    const res=await fetch(SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+    clearTimeout(timer);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    let data={};
+    try{data=await res.json();}catch(e){data={};}
+    const realID=data.patientID||data.PatientID||data.patientId||'';
+    if(!realID)throw new Error('no-id');
+    showSuccess(realID,name,fullPhone,complaint);
+  }catch(err){
+    clearTimeout(timer);
+    submitting=false;
+    btn.disabled=false;btn.textContent='Submit Patient Consent Form \u2192';
+    if(err&&err.name==='AbortError'){
+      showSubmitError('That took too long','The clinic did not respond in time \u2014 possibly a slow connection, or large uploads. Remove any large files and try again, or send us a WhatsApp and we will complete your record by hand.');
+    }else if(err&&err.message==='no-id'){
+      showSubmitError('We could not confirm your patient ID','Your details may not have saved correctly. Please do not close this page \u2014 send us a WhatsApp so we can check before you try again, to avoid creating two records.');
+    }else{
+      showSubmitError('Your form did not reach the clinic','Nothing has been saved yet. Check your internet connection and try again. Your answers are still here \u2014 don\u2019t close this page.');
+    }
+  }
 }
 
-// STEP NAVIGATION
+function showSuccess(realID,name,fullPhone,complaint){
+  document.getElementById('success-pid').textContent=realID;
+  const waMsg=encodeURIComponent('Hello WhiteRock Wellness, I have just submitted my consent form.\n\nPatient ID: '+realID+'\nName: '+name+'\nPhone: '+fullPhone+'\nComplaint: '+complaint);
+  document.getElementById('wa-link').href='https://wa.me/'+CLINIC_WHATSAPP+'?text='+waMsg;
+  if(uploadedFiles.length>0)document.getElementById('success-docs-note').style.display='block';
+  document.getElementById('consent-form').style.display='none';
+  document.getElementById('sticky-bar').style.display='none';
+  const ss=document.getElementById('success-screen');ss.style.display='block';ss.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ---------- STEP NAVIGATION ----------
 let currentStep=1;
 function goToStep(n){
   if(n>currentStep){if(currentStep===1&&!validateStep1())return;if(currentStep===2&&!validateStep2())return;}
@@ -533,21 +608,31 @@ function updateStepUI(active){
 }
 function clickStep(n){if(n>=currentStep)return;[1,2,3,4].forEach(i=>{const s=document.getElementById('sec'+i);if(s)s.style.display=i===n?'block':'none';});currentStep=n;updateStepUI(n);window.scrollTo({top:document.getElementById('sec'+n).offsetTop-140,behavior:'smooth'});}
 function validateStep1(){
-  const req=[{id:'c-fname'},{id:'c-lname'},{id:'c-phone'},{id:'c-emergency-name'},{id:'c-emergency-phone'}];
+  const req=[{id:'c-fname'},{id:'c-lname'},{id:'c-phone'},{id:'c-emergency-phone'}];
   let ok=true;req.forEach(r=>{const el=document.getElementById(r.id);if(!el||!el.value.trim()){if(el)el.style.borderColor='#EF4444';ok=false;}else el.style.borderColor='#E2EAF0';});
-  if(!ok)alert('Please fill in all required fields in Patient Details before continuing.');
+  if(!ok)alert('Please fill in your name, phone number and emergency contact number before continuing.');
   return ok;
 }
 function validateStep2(){
-  const el=document.getElementById('c-complaint');
-  if(!el||!el.value.trim()){if(el)el.style.borderColor='#EF4444';alert('Please select your primary complaint before continuing.');return false;}
-  el.style.borderColor='#E2EAF0';return true;
+  const el=document.getElementById('c-symptoms');
+  if(!el||el.value.trim().length<10){el.style.borderColor='#EF4444';el.focus();alert('Please describe your symptoms before continuing \u2014 a sentence or two is enough.');return false;}
+  el.style.borderColor='#E2EAF0';
+  if(!selectedPain){const po=document.getElementById('pain-options');po.style.outline='2px solid #EF4444';po.style.borderRadius='12px';alert('Please select your current pain level before continuing.');return false;}
+  if(painAreas.size===0){document.getElementById('pain-diagram-box').style.borderColor='#EF4444';alert('Please tap the body diagram to mark where your pain is.');return false;}
+  return true;
 }
-const todayISO=new Date().toISOString().split('T')[0];
-document.querySelectorAll('input[type=date]').forEach(e=>{e.min=todayISO;});
+
+// Warn before losing a part-filled form
+window.addEventListener('beforeunload',e=>{
+  if(submitting)return;
+  if(document.getElementById('success-screen').classList.contains('show'))return;
+  const started=document.getElementById('c-fname').value.trim()||document.getElementById('c-phone').value.trim();
+  if(started){e.preventDefault();e.returnValue='';}
+});
+resizeCanvas();
 </script>
 
-<!-- HELP BOT -->
+<!-- HELP ASSISTANT -->
 <style>
 #help-bubble{position:fixed;bottom:28px;right:28px;z-index:900}
 #help-toggle{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--cyan));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(0,170,255,0.45);transition:all 0.3s;position:relative}
@@ -590,39 +675,80 @@ document.querySelectorAll('input[type=date]').forEach(e=>{e.min=todayISO;});
   <div id="help-window">
     <div class="help-header">
       <div class="help-avatar">&#128172;</div>
-      <div><h4>Form Help Assistant</h4><div class="help-online">Here to help &middot; WhiteRock Wellness</div></div>
-      <button onclick="toggleHelp()" style="margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:1.1rem;padding:4px;line-height:1">&#10005;</button>
+      <div><h4>Form Help</h4><div class="help-online">Answers about this form</div></div>
+      <button onclick="toggleHelp()" style="margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:1.1rem;padding:4px;line-height:1" aria-label="Close help">&#10005;</button>
     </div>
     <div class="help-msgs" id="help-msgs"></div>
     <div class="help-quickreplies" id="help-qr">
-      <button class="hqr" onclick="askHelp('What is a Patient ID?')">Patient ID?</button>
+      <button class="hqr" onclick="askHelp('What is my patient ID?')">Patient ID</button>
       <button class="hqr" onclick="askHelp('What should I put for emergency contact?')">Emergency contact</button>
-      <button class="hqr" onclick="askHelp('What is the pain level scale?')">Pain scale</button>
+      <button class="hqr" onclick="askHelp('How does the pain scale work?')">Pain scale</button>
       <button class="hqr" onclick="askHelp('Can I skip uploading documents?')">Skip documents?</button>
-      <button class="hqr" onclick="askHelp('What is the no-refund policy?')">No-refund policy</button>
-      <button class="hqr" onclick="askHelp('Is my information kept private?')">Privacy</button>
+      <button class="hqr" onclick="askHelp('What is the no refund policy?')">No-refund policy</button>
+      <button class="hqr" onclick="askHelp('Is my information private?')">Privacy</button>
+      <button class="hqr" onclick="askHelp('How much does it cost?')">Fees</button>
+      <button class="hqr" onclick="askHelp('Where are you located?')">Location</button>
     </div>
     <div class="help-input-area">
-      <input class="help-input" id="help-input" type="text" placeholder="Ask anything about this form..." onkeydown="if(event.key==='Enter')sendHelp()">
-      <button class="help-send" onclick="sendHelp()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      <input class="help-input" id="help-input" type="text" placeholder="Ask about any field on this form..." onkeydown="if(event.key==='Enter')sendHelp()">
+      <button class="help-send" onclick="sendHelp()" aria-label="Send"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
-    <div class="help-powered">Powered by Claude AI &middot; WhiteRock Wellness</div>
+    <div class="help-powered">Can&rsquo;t find your answer? Call +234 816 284 7976</div>
   </div>
-  <button id="help-toggle" onclick="toggleHelp()">
+  <button id="help-toggle" onclick="toggleHelp()" aria-label="Open form help">
     <span class="help-notif" id="help-notif">?</span>
     <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   </button>
 </div>
 <script>
-let helpOpen=false,helpHistory=[],helpGreeted=false;
-const HELP_CONTEXT='You are a warm, helpful assistant on the WhiteRock Wellness patient consent form page. Your ONLY job is to help patients understand and fill in this specific form correctly. WhiteRock Wellness is a chiropractic clinic in Victoria Island, Lagos. Phone: +234 816 284 7976. Lead Chiropractor: Dr. Paul Johnson Chima. Keep answers concise and friendly. For unrelated questions, direct them to call +234 816 284 7976.';
-function toggleHelp(){helpOpen=!helpOpen;const win=document.getElementById('help-window'),notif=document.getElementById('help-notif');win.classList.toggle('open',helpOpen);if(helpOpen){notif.style.display='none';if(!helpGreeted){helpGreeted=true;setTimeout(()=>addHelpBot('Hello! I am here to help you fill this consent form. Ask me anything about what a field means, what to write, or what the consent clauses mean.'),350);}setTimeout(()=>document.getElementById('help-input')?.focus(),450);}}
-function addHelpBot(text){const msgs=document.getElementById('help-msgs'),el=document.createElement('div');el.className='hmsg bot';el.innerHTML='<div class="hmsg-av">W</div><div class="hmsg-bubble">'+text.replace(/\n/g,'<br>')+'</div>';msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;}
-function addHelpUser(text){const msgs=document.getElementById('help-msgs'),el=document.createElement('div');el.className='hmsg user';el.innerHTML='<div class="hmsg-bubble">'+text+'</div><div class="hmsg-av" style="background:var(--muted)">U</div>';msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;}
+/* This assistant answers from a fixed list of questions about this form.
+   It works with no internet connection and never shows an error.
+   To add a new answer, copy any block below and change the keys and reply. */
+const HELP_KB=[
+ {keys:['patient id','patient number','wrw','my id','id number'],a:'Your patient ID is created the moment you submit this form \u2014 you will see it on the confirmation screen. Screenshot it or write it down, then quote it whenever you contact the clinic.'},
+ {keys:['emergency','next of kin','emergency contact'],a:'Give the phone number of one person we can reach if something happens during your session \u2014 a spouse, parent, sibling or close friend. They do not need to come with you.'},
+ {keys:['pain scale','pain level','how bad','1-10','rate my pain'],a:'Pick the face that matches how you feel right now, not on your worst day. 1\u20132 is barely noticeable, 5\u20136 is affecting your daily life, 9\u201310 is unbearable. There is no wrong answer \u2014 it helps your therapist judge how gently to start.'},
+ {keys:['body diagram','where is my pain','tap the body','pain area','mark pain'],a:'Tap every part of the body drawing that hurts, on the front view and the back view. Tapping again removes it. This is required, so pick at least one area \u2014 use "Clear all" to start over.'},
+ {keys:['document','upload','x-ray','xray','mri','scan','skip document','report'],a:'Uploading is completely optional \u2014 press "Continue to Consent" to skip it. If you do have scans or reports, keep the total under 10MB, or simply bring them to your appointment instead.'},
+ {keys:['refund','no refund','money back','get my money'],a:'All fees at WhiteRock Wellness are non-refundable, including if you feel sore after an adjustment. Soreness for 24\u201372 hours is a normal part of bone-setting, not a sign anything went wrong. Please read that clause in full before ticking the box \u2014 and call us on +234 816 284 7976 if anything about it is unclear.'},
+ {keys:['private','privacy','confidential','data','who sees','who will see','see my information','my information','share my','is it safe','secure'],a:'Only the WhiteRock clinical team can see what you write here. It is used for your care and clinic records, kept for at least seven years, and not shared with anyone else unless the law requires it or there is a medical emergency.'},
+ {keys:['cost','price','fee','how much','pay','payment','charge','hmo','insurance'],a:'The initial consultation is \u20a620,000 per session. Later sessions vary depending on the treatment. You can pay by cash or bank transfer at the time of your visit. HMO cover is not accepted at the moment.'},
+ {keys:['cancel','reschedule','change appointment','no show'],a:'Please give us at least 24 hours notice to cancel or move an appointment. Less than that, or a no-show, may mean losing the session fee or deposit.'},
+ {keys:['signature','sign','draw','type my name'],a:'Either draw your signature with your finger or mouse, or switch to "Type name instead" and type your full legal name. Both count as a legally binding signature. If you are drawing on a phone, keep it in one orientation \u2014 rotating the screen clears the box.'},
+ {keys:['age','under 18','child','minor','guardian','my son','my daughter'],a:'For anyone under 18, a parent or legal guardian must fill in and sign this form on their behalf. Enter the child as the patient, then sign as the guardian.'},
+ {keys:['where','location','address','directions','find you','oniru'],a:'WhiteRock Wellness is at No. 3 Ayobaba Tunde Crescent, Oniru, Lagos. Call +234 816 284 7976 if you need directions on the day.'},
+ {keys:['contact','phone number','whatsapp','call you','reach you'],a:'Call or WhatsApp the clinic on +234 816 284 7976.'},
+ {keys:['what happens next','after i submit','next step','then what'],a:'The team reviews your form within about 30 minutes to an hour, Dr. Paul or your assigned therapist prepares your plan, and you get a WhatsApp confirming your appointment details. Then just come in.'},
+ {keys:['symptom','describe','own words','what do i write'],a:'Write it plainly, the way you would explain it to a friend: when it started, exactly where it hurts, whether it spreads, and what makes it better or worse. There is no right wording.'},
+ {keys:['required','compulsory','must i fill','star','asterisk','optional'],a:'Only the fields marked with a red star are required: your name, phone, emergency contact number, a description of your symptoms, pain level, pain areas, the five tick boxes and your signature. Everything else is optional but helps.'},
+ {keys:['error','not working','stuck','cannot submit','can\u2019t submit','wont submit','failed'],a:'Check that every field outlined in red is filled, all five boxes are ticked, and your signature is there. If it still will not go through, do not close the page \u2014 WhatsApp us on +234 816 284 7976 and we will finish your record by hand.'},
+ {keys:['hours','open','opening','when are you open'],a:'For current opening hours please call or WhatsApp +234 816 284 7976 \u2014 the team will confirm the best time for your first visit.'},
+ {keys:['hurt','painful','does it hurt','scared','nervous','afraid'],a:'It is normal to feel nervous. Adjustments can feel odd \u2014 clicking or popping sounds are common \u2014 and you may be sore for a day or two afterwards. Your therapist starts gently and you can ask them to stop at any point.'}
+];
+function findHelpAnswer(q){
+  const t=' '+q.toLowerCase().replace(/[^a-z0-9\u2019' ]/g,' ').replace(/\s+/g,' ')+' ';
+  let best=null,bestScore=0;
+  HELP_KB.forEach(item=>{
+    let score=0;
+    item.keys.forEach(k=>{if(t.includes(' '+k)||t.includes(k+' ')||t.includes(k))score+=k.split(' ').length*2;});
+    if(score>bestScore){bestScore=score;best=item;}
+  });
+  if(best&&bestScore>0)return best.a;
+  return 'I only know about the questions on this form \u2014 patient ID, emergency contact, the pain scale, uploads, fees, the consent clauses and privacy. Try one of the buttons below, or call the clinic on +234 816 284 7976 and someone will help you directly.';
+}
+let helpOpen=false,helpGreeted=false;
+function toggleHelp(){helpOpen=!helpOpen;const win=document.getElementById('help-window'),notif=document.getElementById('help-notif');win.classList.toggle('open',helpOpen);if(helpOpen){notif.style.display='none';if(!helpGreeted){helpGreeted=true;setTimeout(()=>addHelpBot('Hello. Ask me what any field on this form means, or tap a question below.'),300);}setTimeout(()=>document.getElementById('help-input')?.focus(),400);}}
+function addHelpBot(text){const msgs=document.getElementById('help-msgs'),el=document.createElement('div');el.className='hmsg bot';const av=document.createElement('div');av.className='hmsg-av';av.textContent='W';const b=document.createElement('div');b.className='hmsg-bubble';b.textContent=text;el.appendChild(av);el.appendChild(b);msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;}
+function addHelpUser(text){const msgs=document.getElementById('help-msgs'),el=document.createElement('div');el.className='hmsg user';const b=document.createElement('div');b.className='hmsg-bubble';b.textContent=text;const av=document.createElement('div');av.className='hmsg-av';av.style.background='var(--muted)';av.textContent='U';el.appendChild(b);el.appendChild(av);msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;}
 function showHelpTyping(){const msgs=document.getElementById('help-msgs'),t=document.createElement('div');t.className='hmsg bot';t.id='help-typing';t.innerHTML='<div class="hmsg-av">W</div><div class="help-typing"><div class="help-dot"></div><div class="help-dot"></div><div class="help-dot"></div></div>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;}
 function removeHelpTyping(){document.getElementById('help-typing')?.remove();}
-async function sendHelp(){const input=document.getElementById('help-input'),text=input.value.trim();if(!text)return;input.value='';addHelpUser(text);helpHistory.push({role:'user',content:text});showHelpTyping();document.getElementById('help-qr').style.display='none';try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:350,system:HELP_CONTEXT,messages:helpHistory})});const data=await res.json();removeHelpTyping();const reply=data.content?.[0]?.text||'I am having a moment. Please call us on +234 816 284 7976 for help.';helpHistory.push({role:'assistant',content:reply});addHelpBot(reply);}catch(e){removeHelpTyping();addHelpBot('Sorry, I am having a connection issue. Please call us: +234 816 284 7976');}}
-function askHelp(text){if(!helpOpen)toggleHelp();setTimeout(()=>{document.getElementById('help-input').value=text;sendHelp();},helpGreeted?100:600);}
+function sendHelp(){
+  const input=document.getElementById('help-input'),text=input.value.trim();
+  if(!text)return;
+  input.value='';addHelpUser(text);showHelpTyping();
+  setTimeout(()=>{removeHelpTyping();addHelpBot(findHelpAnswer(text));},450);
+}
+function askHelp(text){if(!helpOpen)toggleHelp();setTimeout(()=>{document.getElementById('help-input').value=text;sendHelp();},helpGreeted?100:500);}
 setTimeout(()=>{if(!helpOpen){const n=document.getElementById('help-notif');if(n){n.textContent='?';n.style.display='flex';}}},5000);
 </script>
 </body>
