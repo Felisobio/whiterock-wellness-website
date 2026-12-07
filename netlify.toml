@@ -1,6 +1,4 @@
-[functions]
-  directory = "netlify/functions"
-  included_files = ["posts/**"]
-
 [build]
-  publish = "."
+  publish = "integration-test-public"
+[functions]
+  directory = "integration-test-functions"
