@@ -1,7 +1,7 @@
 /* Staging reference only. Not a public HTTP handler. Run from trusted server-side code. */
 'use strict';
 async function testConnection(env = process.env, fetcher = fetch) {
-  const {ENTRA_TENANT_ID:tenant,ENTRA_CLIENT_ID:client,ENTRA_CLIENT_SECRET:secret,POWER_AUTOMATE_BOOKING_URL:endpoint} = env;
+  const {ENTRA_TENANT_ID:tenant,ENTRA_CLIENT_ID:client,ENTRA_CLIENT_SECRET_V2:secret,POWER_AUTOMATE_BOOKING_URL:endpoint} = env;
   const guid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
   if (!guid.test(tenant || '') || !guid.test(client || '') || !secret || !endpoint) throw new Error('Missing or invalid staging configuration');
   const url = new URL(endpoint);
