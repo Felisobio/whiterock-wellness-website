@@ -14,7 +14,13 @@ async function testConnection(env = process.env, fetcher = fetch) {
   const token = (await tokenResponse.json()).access_token;
   if (typeof token !== 'string' || !token) throw new Error('Missing access token');
   const response = await fetcher(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({test:true,source:'synthetic',requestId:require('node:crypto').randomUUID()})});
-  if (!response.ok) throw new Error('Staging flow failed: '+response.status);
+  if (!response.ok) {
+    let claims={};try{claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'));}catch{}
+    const audience=claims.aud==='https://service.flow.microsoft.com/'?'expected':claims.aud==='https://service.flow.microsoft.com'?'missing trailing slash':'other';
+    const identity=claims.oid==='0361eff7-71bf-496b-8ef5-c0bf5a5d57a1'?'matches':'mismatch';
+    const tenantMatch=claims.tid===tenant?'matches':'mismatch';
+    throw new Error('Staging flow failed: '+response.status+'; audience='+audience+'; identity='+identity+'; tenant='+tenantMatch);
+  }
   const result = await response.json();
   if (result.success !== true || result.environment !== 'staging') throw new Error('Unexpected staging response');
   return {success:true,environment:'staging'};
