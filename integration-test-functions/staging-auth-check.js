@@ -5,7 +5,7 @@ exports.handler=async function(event){
  const reply=(statusCode,body)=>({statusCode,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(body)});
  if(process.env.CONTEXT==='production'||process.env.BRANCH==='main'||event.headers?.host!=='whiterock-ads-integration-staging--whiterock-wellness.netlify.app') return reply(404,{success:false});
  if(event.httpMethod!=='POST') return reply(405,{success:false});
- const key=process.env.STAGING_TEST_KEY;
+ const key=process.env.STAGING_TEST_KEY_V2;
  const supplied=event.headers?.authorization||event.headers?.Authorization||'';
  if(!key||key.length<32) return reply(503,{success:false});
  const digest=x=>crypto.createHash('sha256').update(x).digest();
