@@ -6,6 +6,10 @@ async function testConnection(env = process.env, fetcher = fetch) {
   if (!guid.test(tenant || '') || !guid.test(client || '') || !secret || !endpoint) throw new Error('Missing or invalid staging configuration');
   const url = new URL(endpoint);
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.environment.api.powerplatform.com') || url.username || url.password || !url.pathname.includes('/workflows/37f5f3cd0a224dab88db04ff15859788/triggers/manual/paths/invoke')) throw new Error('Unexpected staging endpoint');
+  // OAuth-only request: retain the API version, never SAS authorization parameters.
+  url.search = '';
+  url.searchParams.set('api-version','1');
+  url.hash = '';
   const tokenResponse = await fetcher('https://login.microsoftonline.com/'+tenant+'/oauth2/v2.0/token',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
     body:new URLSearchParams({client_id:client,client_secret:secret,grant_type:'client_credentials',scope:'https://service.flow.microsoft.com//.default'})
