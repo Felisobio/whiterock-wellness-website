@@ -13,8 +13,8 @@ async function report(){
  const token=(await tr.json()).access_token;if(typeof token!=='string'||!token)throw Error('Missing access token');
  const rr=await fetch(u,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({test:true})});
  if(!rr.ok)throw Error('Staging flow failed: '+rr.status);
- const d=await rr.json();if(d.success!==true||d.environment!=='staging'||!Number.isInteger(d.totalTestBookings)||d.totalTestBookings<0||d.totalTestBookings>100||!Number.isInteger(d.confirmedBookings)||d.confirmedBookings<0||d.confirmedBookings>d.totalTestBookings)throw Error('Unexpected staging response');
- return {success:true,environment:'staging',totalTestBookings:d.totalTestBookings,confirmedBookings:d.confirmedBookings};
+ const d=await rr.json();if(d.success!==true||d.environment!=='staging'||!Number.isInteger(d.totalTestBookings)||d.totalTestBookings<0||d.totalTestBookings>100||!Number.isInteger(d.confirmedBookings)||d.confirmedBookings<0||d.confirmedBookings>d.totalTestBookings||!Number.isInteger(d.attendedBookings)||d.attendedBookings<0||d.attendedBookings>d.totalTestBookings||d.confirmedBookings+d.attendedBookings>d.totalTestBookings)throw Error('Unexpected staging response');
+ return {success:true,environment:'staging',totalTestBookings:d.totalTestBookings,confirmedBookings:d.confirmedBookings,attendedBookings:d.attendedBookings};
 }
 exports.handler=async function(event){
  const reply=(statusCode,body)=>({statusCode,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(body)});
