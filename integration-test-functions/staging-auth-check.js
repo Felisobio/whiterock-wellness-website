@@ -10,5 +10,5 @@ exports.handler=async function(event){
  if(!key||key.length<32) return reply(503,{success:false});
  const digest=x=>crypto.createHash('sha256').update(x).digest();
  if(!crypto.timingSafeEqual(digest(supplied),digest('Bearer '+key))) return reply(403,{success:false});
- try{return reply(200,await testConnection());}catch(error){const m=String(error?.message||'');const allowed=/^(Missing or invalid staging configuration|Unexpected staging endpoint|Token request failed: [0-9]{3}|Missing access token|Staging flow failed: [0-9]{3}|Unexpected staging response)$/;return reply(502,{success:false,diagnostic:allowed.test(m)?m:'Network or runtime failure'});}
+ try{return reply(200,await testConnection());}catch(error){const m=String(error?.message||'');const allowed=/^(Missing or invalid staging configuration|Unexpected staging endpoint|Token request failed: [0-9]{3}|Missing access token|Staging flow failed: [0-9]{3}(?:; audience=(?:expected|missing trailing slash|other); identity=(?:matches|mismatch); tenant=(?:matches|mismatch))?|Unexpected staging response)$/;return reply(502,{success:false,diagnostic:allowed.test(m)?m:'Network or runtime failure'});}
 };
