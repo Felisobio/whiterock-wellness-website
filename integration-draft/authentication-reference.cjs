@@ -8,7 +8,7 @@ async function testConnection(env = process.env, fetcher = fetch) {
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.environment.api.powerplatform.com') || url.username || url.password || !url.pathname.includes('/workflows/37f5f3cd0a224dab88db04ff15859788/triggers/manual/paths/invoke')) throw new Error('Unexpected staging endpoint');
   const tokenResponse = await fetcher('https://login.microsoftonline.com/'+tenant+'/oauth2/v2.0/token',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
-    body:new URLSearchParams({client_id:client,client_secret:secret,grant_type:'client_credentials',scope:'https://service.flow.microsoft.com/.default'})
+    body:new URLSearchParams({client_id:client,client_secret:secret,grant_type:'client_credentials',scope:'https://service.flow.microsoft.com//.default'})
   });
   if (!tokenResponse.ok) throw new Error('Token request failed: '+tokenResponse.status);
   const token = (await tokenResponse.json()).access_token;
