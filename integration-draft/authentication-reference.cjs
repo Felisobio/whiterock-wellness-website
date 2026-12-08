@@ -19,7 +19,8 @@ async function testConnection(env = process.env, fetcher = fetch) {
     const audience=claims.aud==='https://service.flow.microsoft.com/'?'expected':claims.aud==='https://service.flow.microsoft.com'?'missing trailing slash':'other';
     const identity=claims.oid==='c906d49d-ef27-422b-b236-d1b857ec980d'?'matches':!claims.oid?'missing':'mismatch';
     const tenantMatch=claims.tid===tenant?'matches':'mismatch';
-    throw new Error('Staging flow failed: '+response.status+'; audience='+audience+'; identity='+identity+'; tenant='+tenantMatch+'; application='+((claims.appid||claims.azp)==='bb1b7912-b1ba-4327-8940-638565ebbc55'?'matches':!(claims.appid||claims.azp)?'missing':'mismatch'));
+    let errorCode='unknown';try{const body=await response.json();const code=body?.error?.code; if(typeof code==='string'&&/^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(code))errorCode=code;}catch{}
+    throw new Error('Staging flow failed: '+response.status+'; audience='+audience+'; identity='+identity+'; tenant='+tenantMatch+'; application='+((claims.appid||claims.azp)==='bb1b7912-b1ba-4327-8940-638565ebbc55'?'matches':!(claims.appid||claims.azp)?'missing':'mismatch')+'; code='+errorCode);
   }
   const result = await response.json();
   if (result.success !== true || result.environment !== 'staging') throw new Error('Unexpected staging response');
