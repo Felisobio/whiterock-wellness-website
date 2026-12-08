@@ -17,7 +17,7 @@ async function testConnection(env = process.env, fetcher = fetch) {
   if (!response.ok) {
     let claims={};try{claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'));}catch{}
     const audience=claims.aud==='https://service.flow.microsoft.com/'?'expected':claims.aud==='https://service.flow.microsoft.com'?'missing trailing slash':'other';
-    const identity=claims.oid==='0361eff7-71bf-496b-8ef5-c0bf5a5d57a1'?'matches':'mismatch';
+    const identity=claims.oid==='c906d49d-ef27-422b-b236-d1b857ec980d'?'matches':'mismatch';
     const tenantMatch=claims.tid===tenant?'matches':'mismatch';
     throw new Error('Staging flow failed: '+response.status+'; audience='+audience+'; identity='+identity+'; tenant='+tenantMatch);
   }
